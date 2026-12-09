@@ -1,0 +1,28 @@
+name: Bug Report / バグ報告
+description: 不具合や予期しない動作を報告する
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 不具合の概要 / Summary
+      description: 何が起きたか、期待する動作とあわせて記載してください。
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 環境 / Environment
+      placeholder: "例: Windows 11 24H2 / Python 3.12 / trayhost v0.3.5"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順・ログ / Steps & Logs
+      description: 最小再現コードや `logs/<id>.log` の抜粋があれば貼り付けてください。
+    validations:
+      required: false
