@@ -240,3 +240,11 @@ def test_main_reconfigures_output_to_utf8(cfg, monkeypatch):
     monkeypatch.setattr(cli.sys, "stdout", None)
     monkeypatch.setattr(cli.sys, "stderr", Mock(reconfigure=Mock(side_effect=ValueError())))
     assert cli.main(["check", "--project", str(cfg.project_dir)]) == 0
+
+
+def test_icon_option_is_project_relative(cfg):
+    path = cfg.project_dir / "tray.toml"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace('letter = "日"', 'letter = "日"\nicon = "assets/icon.ico"'), encoding="utf-8")
+    assert config.load(cfg.project_dir).icon == (cfg.project_dir / "assets" / "icon.ico").resolve()
+    assert cfg.icon is None

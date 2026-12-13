@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trayhost"
-version = "0.3.5"
+version = "0.3.6"
 description = "Windows system-tray resident application framework for Python"
 readme = "README.md"
 license = { text = "MIT" }

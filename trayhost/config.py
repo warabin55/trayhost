@@ -25,6 +25,7 @@ class AppConfig:
     task_name: str
     watchdog_minutes: int = 5
     wake_to_run: bool = False
+    icon: Path | None = None  # トレイアイコンに使う画像（省略時は letter の丸アイコン）
 
     @property
     def log_dir(self):
@@ -65,6 +66,7 @@ def load(project_dir) -> AppConfig:
         letter = string(app, "letter", name[0])
         if len(letter) != 1:
             raise ValueError("app.letter は1文字にしてください")
+        icon = (root / string(app, "icon")).resolve() if "icon" in app else None
         if ("module" in run) == ("script" in run):
             raise ValueError("run.module と run.script はどちらか一方を指定してください")
         module = string(run, "module") if "module" in run else None
@@ -85,6 +87,6 @@ def load(project_dir) -> AppConfig:
             raise ValueError("wake_to_run は true / false で指定してください")
         return AppConfig(root, app_id, name, letter,
                          (root / string(run, "python")).resolve(), module, script,
-                         *arrays, string(task, "name", name), minutes, wake)
+                         *arrays, string(task, "name", name), minutes, wake, icon)
     except (OSError, KeyError, TypeError, tomllib.TOMLDecodeError) as exc:
         raise ValueError(f"tray.toml を読み込めません: {exc}") from exc

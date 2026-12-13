@@ -214,6 +214,7 @@ CLI の `start` / `restart` で起動した場合も、`print()` / stderr が `l
 id = "myapp"                         # 必須。[a-z0-9_-]+
 name = "私のアプリ"                    # 省略時 id
 letter = "M"                          # 1文字。省略時 name の先頭
+icon = "assets/icon.ico"              # 任意。トレイにアプリ画像＋右下に状態色バッジを表示（省略時は letter の丸）
 
 [run]
 python = ".venv/Scripts/pythonw.exe"   # 相対または絶対パス

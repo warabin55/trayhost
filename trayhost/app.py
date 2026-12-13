@@ -26,8 +26,24 @@ def _load_font():
 font = _load_font()
 
 
+@lru_cache(maxsize=4)
+def _base_icon(path):
+    """アプリアイコン画像を 64x64 で読み込む。読めなければ None（letter アイコンへフォールバック）。"""
+    try:
+        with Image.open(path) as source:
+            return source.convert("RGBA").resize((64, 64), Image.LANCZOS)
+    except (OSError, ValueError):
+        return None
+
+
 @lru_cache(maxsize=128)
-def icon_image(color, letter):
+def icon_image(color, letter, icon=None):
+    """icon（画像パス文字列）があればそれに状態色のバッジを重ね、なければ色付きの丸＋letter。"""
+    base = _base_icon(icon) if icon else None
+    if base is not None:
+        image = base.copy()
+        ImageDraw.Draw(image).ellipse((36, 36, 62, 62), fill=color, outline="white", width=3)
+        return image
     image = Image.new("RGBA", (64, 64))
     draw = ImageDraw.Draw(image)
     draw.ellipse((4, 4, 60, 60), fill=color)
@@ -99,7 +115,7 @@ class TrayApp:
                 self.notified.clear()  # A detail-only change must not re-arm notifications.
             self.state, self.detail = name, detail
             if self.icon:
-                self.icon.icon = icon_image(self.states[name], self.config.letter)
+                self.icon.icon = self._icon_image(name)
                 self.icon.title = self.title
                 self.icon.update_menu()
 
@@ -189,6 +205,10 @@ class TrayApp:
             except Exception:
                 logging.exception("トレイアイコン再登録失敗")
 
+    def _icon_image(self, state):
+        icon = getattr(self.config, "icon", None)
+        return icon_image(self.states[state], self.config.letter, str(icon) if icon else None)
+
     def _make_icon(self):
         items = list(self.menu)
         def enqueue(action):
@@ -200,7 +220,7 @@ class TrayApp:
             ("終了", self.stop),
         ):
             items.append(pystray.MenuItem(text, enqueue(action)))
-        return pystray.Icon(self.config.id, icon_image(self.states[self.state], self.config.letter),
+        return pystray.Icon(self.config.id, self._icon_image(self.state),
                             self.title, pystray.Menu(*items))
 
     def run(self, worker=None, *more_workers):

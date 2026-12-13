@@ -675,3 +675,17 @@ def test_on_start_not_called_when_already_running(cfg, monkeypatch):
     on_start = Mock()
     assert TrayApp(cfg, on_start=on_start).run() == 0
     on_start.assert_not_called()
+
+
+def test_icon_image_uses_app_icon_with_state_badge(tmp_path):
+    from PIL import Image
+    path = tmp_path / "app.png"
+    Image.new("RGBA", (128, 128), (10, 20, 30, 255)).save(path)
+    app_module.icon_image.cache_clear()
+    image = app_module.icon_image(Color.ERROR, "A", str(path))
+    assert image.size == (64, 64)
+    assert image.getpixel((8, 8))[:3] == (10, 20, 30)  # アプリアイコンの絵柄
+    assert image.getpixel((49, 49))[:3] != (10, 20, 30)  # 右下の状態バッジ
+    # 画像が読めなければ letter アイコンへフォールバックする
+    fallback = app_module.icon_image(Color.ERROR, "A", str(tmp_path / "missing.png"))
+    assert fallback.getpixel((32, 2))[3] == 0 and fallback.getpixel((32, 32))[3] > 0

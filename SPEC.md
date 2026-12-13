@@ -38,6 +38,7 @@ Windows タスクトレイ常駐アプリで個別にコピペ実装されがち
 id = "rnoisecanceller"        # 必須。[a-z0-9_-]+。Mutex/イベント/ログ/PIDファイル名に使う
 name = "RNoiseCanceller"      # 表示名（ツールチップ・通知タイトル）
 letter = "N"                  # アイコンに描く1文字
+icon = "assets/icon.ico"      # 任意: アプリ画像を 64x64 に縮小し、右下 (36,36,62,62) に状態色の丸バッジを重ねる（読めなければ letter アイコン）
 
 [run]
 python = ".venv/Scripts/pythonw.exe"   # プロジェクトルートからの相対 or 絶対
