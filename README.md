@@ -1,4 +1,4 @@
-# trayhost v0.3.5
+# trayhost v0.3.6
 
 [![CI](https://github.com/warabin55/trayhost/actions/workflows/ci.yml/badge.svg)](https://github.com/warabin55/trayhost/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/warabin55/trayhost)](https://github.com/warabin55/trayhost/releases/latest)
@@ -16,7 +16,7 @@ Windows 専用の Python 常駐アプリ基盤です。Python 3.11 以上が必�
 各アプリの `requirements.txt` に次を追加します。
 
 ```text
-trayhost @ git+https://github.com/warabin55/trayhost.git@v0.3.5
+trayhost @ git+https://github.com/warabin55/trayhost.git@v0.3.6
 ```
 
 対象アプリの venv の Python でインストールしてください。
@@ -187,6 +187,10 @@ CLI の `start` / `restart` で起動した場合も、`print()` / stderr が `l
 子プロセスの停止がタイムアウトしても監視スレッドが終了せず、バックオフ後に再起動を続けるよう修正しました。
 停止・JobObject のクローズ・終了待ちの例外はログに記録し、残りの後始末と状態初期化を続けます。
 監視ループの想定外の例外も error として記録し、停止要求がなければバックオフ後に監視を再開します。
+
+## v0.3.6 の変更
+
+- `tray.toml` の `[app] icon = "assets/icon.ico"`（任意）でトレイにアプリ画像を表示し、右下に状態色のバッジを重ねるようにしました。`AppConfig.icon` で参照できます。省略時・読込失敗時は従来の letter 丸アイコンです。
 
 ## v0.3.5 の変更
 

@@ -1,4 +1,4 @@
-# trayhost v0.3.5
+# trayhost v0.3.6
 
 [![CI](https://github.com/warabin55/trayhost/actions/workflows/ci.yml/badge.svg)](https://github.com/warabin55/trayhost/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/warabin55/trayhost)](https://github.com/warabin55/trayhost/releases/latest)
